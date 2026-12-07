@@ -1150,7 +1150,11 @@ add_action( 'wp_head', 'uottawa_gtm', 1 );
  * client first asked for.
  */
 function uottawa_post_language_url() {
-	$set = trim( (string) get_theme_mod( 'uottawa_post_language_url', untrailingslashit( uottawa_english_url() ) . '/news-events/' ) );
+	// Whatever is typed in, and nothing else. This used to start from the
+	// other site's address with a slug added on the end, which meant the
+	// slug was added to anything typed into that other field as well - a
+	// news page set there came back with /news-events/ after it.
+	$set = trim( (string) get_theme_mod( 'uottawa_post_language_url', '' ) );
 
 	if ( '' === $set ) {
 		return '';
@@ -1213,7 +1217,7 @@ function uottawa_customize( $wp_customize ) {
 	$fields = array(
 		'uottawa_apply_url'    => array( __( '"Apply now" link', 'uottawa-online-fr' ), 'https://www.uottawa.ca/etudes/faire-demande-admission' ),
 		'uottawa_request_url'  => array( __( '"Request info" link', 'uottawa-online-fr' ), '/contact/' ),
-		'uottawa_post_language_url' => array( __( '"EN" link on a blog post (blank: hide it)', 'uottawa-online-fr' ), untrailingslashit( uottawa_english_url() ) . '/news-events/' ),
+		'uottawa_post_language_url' => array( __( '"EN" link on a blog post (blank: hide it)', 'uottawa-online-fr' ), '' ),
 		'uottawa_byline_name'  => array( __( 'Name on an article card byline (blank: the post&rsquo;s author)', 'uottawa-online-fr' ), 'uOttawa Online' ),
 		'uottawa_gtm_id'       => array( __( 'Google Tag Manager ID (GTM-XXXXXXX)', 'uottawa-online-fr' ), '' ),
 		'uottawa_read_more'    => array( __( '"Lire la suite" button text', 'uottawa-online-fr' ), 'Lire la suite' ),
