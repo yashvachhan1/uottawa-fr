@@ -1139,6 +1139,27 @@ function uottawa_gtm() {
 add_action( 'wp_head', 'uottawa_gtm', 1 );
 
 /**
+ * Where the language switch goes from a blog post.
+ *
+ * The posts are written in English and kept on the English site, so there
+ * is no post on the other side to send anyone to. The switch can still be
+ * useful though - pointed at the other site's news page, it takes a reader
+ * to where its articles are rather than to a page that is not there.
+ *
+ * Left blank the switch is not shown on a post at all, which is what the
+ * client first asked for.
+ */
+function uottawa_post_language_url() {
+	$set = trim( (string) get_theme_mod( 'uottawa_post_language_url', untrailingslashit( uottawa_english_url() ) . '/news-events/' ) );
+
+	if ( '' === $set ) {
+		return '';
+	}
+
+	return 0 === strpos( $set, 'http' ) ? $set : 'https://' . ltrim( $set, '/' );
+}
+
+/**
  * The name on an article card's byline.
  *
  * Taken from the post's author, unless a name is set under Appearance >
@@ -1192,6 +1213,7 @@ function uottawa_customize( $wp_customize ) {
 	$fields = array(
 		'uottawa_apply_url'    => array( __( '"Apply now" link', 'uottawa-online-fr' ), 'https://www.uottawa.ca/etudes/faire-demande-admission' ),
 		'uottawa_request_url'  => array( __( '"Request info" link', 'uottawa-online-fr' ), '/contact/' ),
+		'uottawa_post_language_url' => array( __( '"EN" link on a blog post (blank: hide it)', 'uottawa-online-fr' ), untrailingslashit( uottawa_english_url() ) . '/news-events/' ),
 		'uottawa_byline_name'  => array( __( 'Name on an article card byline (blank: the post&rsquo;s author)', 'uottawa-online-fr' ), 'uOttawa Online' ),
 		'uottawa_gtm_id'       => array( __( 'Google Tag Manager ID (GTM-XXXXXXX)', 'uottawa-online-fr' ), '' ),
 		'uottawa_read_more'    => array( __( '"Lire la suite" button text', 'uottawa-online-fr' ), 'Lire la suite' ),
